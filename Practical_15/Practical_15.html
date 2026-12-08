@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>News Portal</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial;
+    margin: 2%;
+}
+
+header {
+    background: navy;
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+}
+
+.news {
+    background: lightblue;
+    padding: 20px;
+    flex: 1;
+}
+
+@media (max-width: 600px) {
+    .container {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Daily News</h1>
+</header>
+
+<div class="container">
+    <div class="news">
+        <h2>Technology</h2>
+        <p>Latest technology updates.</p>
+    </div>
+
+    <div class="news">
+        <h2>Education</h2>
+        <p>Latest education news.</p>
+    </div>
+</div>
+
+</body>
+</html>

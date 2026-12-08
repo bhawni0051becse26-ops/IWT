@@ -1,0 +1,25 @@
+body {
+    font-family: Arial;
+    color: darkblue;
+}
+
+h1 {
+    text-align: center;
+}
+
+.profile {
+    background: lightblue;
+    padding: 20px;
+}
+
+#name {
+    color: red;
+}
+
+input[type="text"] {
+    border: 2px solid blue;
+}
+
+.profile p {
+    font-size: 18px;
+}

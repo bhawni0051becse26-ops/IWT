@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTTP Request and Response</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+
+        h1 {
+            color: #344b70;
+            text-align: center;
+        }
+
+        p {
+            font-size: 17px;
+            color: #555;
+        }
+
+        button {
+            background-color: #536dfe;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #304ffe;
+        }
+
+        h3 {
+            color: #344b70;
+            margin-top: 25px;
+        }
+
+        pre {
+            background: #202b3c;
+            color: #a9e6c5;
+            padding: 20px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            min-height: 180px;
+            font-size: 14px;
+        }
+
+        .note {
+            color: #777;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Client-Server Architecture</h1>
+
+    <p>
+        This practical demonstrates how a browser (client)
+        sends an HTTP GET request to a server and receives
+        a response.
+    </p>
+
+    <button onclick="sendRequest()">
+        Send HTTP Request
+    </button>
+
+    <h3>Request and Response Details</h3>
+
+    <pre id="output">Click the button to observe HTTP communication...</pre>
+
+    <p class="note">
+        Practical: Observing HTTP requests and responses
+        using JavaScript and browser tools.
+    </p>
+
+</div>
+
+<script>
+
+async function sendRequest() {
+
+    const output = document.getElementById("output");
+
+    output.innerText = "Sending request to server...";
+
+    const start = performance.now();
+
+    try {
+
+        const response = await fetch("data.json");
+
+        const end = performance.now();
+
+        const data = await response.text();
+
+        let result = "";
+
+        result += "REQUEST: GET data.json\n";
+        result += "STATUS: " + response.status +
+                  " " + response.statusText + "\n";
+
+        response.headers.forEach((value, key) => {
+            result += "HEADER: " + key + ": " + value + "\n";
+        });
+
+        result += "TIME: " + (end - start).toFixed(2) + " ms\n";
+
+        result += "\nRESPONSE BODY:\n";
+        result += data;
+
+        output.innerText = result;
+
+    } catch (error) {
+
+        output.innerText = "REQUEST FAILED: " + error.message;
+
+    }
+}
+
+</script>
+
+</body>
+</html>

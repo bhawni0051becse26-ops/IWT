@@ -1,0 +1,33 @@
+EXPERIMENT NO. 1: Client-Server Architecture and HTTP Requests/Responses
+=========================================================================
+
+AIM
+
+To explain Client-Server Architecture and observe HTTP Requests and
+Responses using Browser Developer Tools.
+
+DETAILS / EXPLANATION
+
+The client (web browser) sends an HTTP request to the server.
+The server processes the request and returns a response.
+JavaScript fetch() is used to perform GET requests and display
+the received data.
+
+FILES IN THIS FOLDER
+
+- index.html
+- data.json
+- Practical_1_Aim.txt
+
+HOW TO RUN
+
+1. Open the folder in VS Code.
+2. Run index.html using Live Server.
+3. Click the Send HTTP Request button.
+4. Open Developer Tools → Network tab.
+5. Observe the request and response details.
+
+RESULT
+
+Successfully observed HTTP requests and responses using
+Browser Developer Tools.

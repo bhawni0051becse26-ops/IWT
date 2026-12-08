@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CSS Animation</title>
+
+<style>
+.box {
+    width: 100px;
+    height: 100px;
+    background: blue;
+    margin: 50px;
+    transition: transform 1s;
+}
+
+.box:hover {
+    transform: rotate(45deg) scale(1.2);
+}
+
+.circle {
+    width: 50px;
+    height: 50px;
+    background: red;
+    border-radius: 50%;
+    animation: move 3s infinite alternate;
+}
+
+@keyframes move {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(200px);
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>CSS Effects</h1>
+
+<div class="box"></div>
+<div class="circle"></div>
+
+</body>
+</html>
